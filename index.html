@@ -1,0 +1,132 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>FreshMart POS</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <aside class="sidebar">
+      <div class="brand">
+        <div class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 24 24"><path d="M7 20V10m5 10V4m5 16v-7" /></svg>
+        </div>
+        <span>FreshMart</span>
+      </div>
+
+      <nav class="nav" aria-label="Main navigation">
+        <button class="nav-item active" data-view="Checkout">
+          <svg viewBox="0 0 24 24"><path d="M3 3h2l2.4 11.2a2 2 0 0 0 2 1.6h7.8a2 2 0 0 0 2-1.6L21 7H6" /><circle cx="10" cy="20" r="1" /><circle cx="18" cy="20" r="1" /></svg>
+          <span>Checkout</span>
+        </button>
+        <button class="nav-item" data-view="Orders">
+          <svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2" /><path d="M7 8h10M7 12h10M7 16h6" /></svg>
+          <span>Orders</span>
+        </button>
+        <button class="nav-item" data-view="Products">
+          <svg viewBox="0 0 24 24"><path d="m12 3 8 4v10l-8 4-8-4V7l8-4Z" /><path d="m4 7 8 4 8-4M12 11v10" /></svg>
+          <span>Products</span>
+        </button>
+        <button class="nav-item" data-view="Customers">
+          <svg viewBox="0 0 24 24"><circle cx="9" cy="8" r="3" /><path d="M3 20v-2a6 6 0 0 1 12 0v2M16 5a3 3 0 0 1 0 6M17 15a5 5 0 0 1 4 5" /></svg>
+          <span>Customers</span>
+        </button>
+        <button class="nav-item" data-view="Reports">
+          <svg viewBox="0 0 24 24"><path d="M4 20V10m5 10V4m6 16v-7m5 7V7" /></svg>
+          <span>Reports</span>
+        </button>
+      </nav>
+
+      <div class="sidebar-footer">
+        <button class="nav-item" data-view="Settings">
+          <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3" /><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.9l.1.1-1.8 1.8-.1-.1a1.7 1.7 0 0 0-1.9-.3 1.7 1.7 0 0 0-1 1.6v.2h-2.6V20a1.7 1.7 0 0 0-1-1.6 1.7 1.7 0 0 0-1.9.3l-.1.1L7.6 17l.1-.1a1.7 1.7 0 0 0 .3-1.9A1.7 1.7 0 0 0 6.4 14h-.2v-2.6h.2A1.7 1.7 0 0 0 8 10.4a1.7 1.7 0 0 0-.3-1.9l-.1-.1 1.8-1.8.1.1a1.7 1.7 0 0 0 1.9.3A1.7 1.7 0 0 0 12.4 5v-.2H15V5a1.7 1.7 0 0 0 1 1.6 1.7 1.7 0 0 0 1.9-.3l.1-.1 1.8 1.8-.1.1a1.7 1.7 0 0 0-.3 1.9 1.7 1.7 0 0 0 1.6 1h.2v2.6H21a1.7 1.7 0 0 0-1.6 1.4Z" /></svg>
+          <span>Settings</span>
+        </button>
+        <div class="profile">
+          <div class="avatar">AM</div>
+          <div>
+            <strong>Alex Morgan</strong>
+            <small>Cashier</small>
+          </div>
+        </div>
+      </div>
+    </aside>
+
+    <main>
+      <header class="topbar">
+        <div>
+          <h1 id="page-title">Checkout</h1>
+          <p id="today"></p>
+        </div>
+        <div class="header-actions">
+          <button class="icon-button" aria-label="Notifications">
+            <svg viewBox="0 0 24 24"><path d="M18 8a6 6 0 0 0-12 0c0 7-3 7-3 9h18c0-2-3-2-3-9ZM10 21h4" /></svg>
+            <span class="notification-dot"></span>
+          </button>
+          <button class="pos-status"><span></span> POS Active</button>
+        </div>
+      </header>
+
+      <section class="checkout-layout" id="app-content">
+        <div class="catalog-panel">
+          <div class="search-row">
+            <label class="search-box">
+              <svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7" /><path d="m20 20-4-4" /></svg>
+              <input id="search" type="search" placeholder="Search products or scan barcode" />
+            </label>
+            <button class="barcode-button" aria-label="Scan barcode">
+              <svg viewBox="0 0 24 24"><path d="M3 5v14M6 5v14M9 5v14M12 5v14M15 5v14M18 5v14M21 5v14" /></svg>
+            </button>
+          </div>
+
+          <div class="categories" id="categories">
+            <button class="category active" data-category="All">All</button>
+            <button class="category" data-category="Drinks">Drinks</button>
+            <button class="category" data-category="Snacks">Snacks</button>
+            <button class="category" data-category="Fresh">Fresh</button>
+            <button class="category" data-category="Bakery">Bakery</button>
+          </div>
+
+          <div class="product-grid" id="product-grid"></div>
+        </div>
+
+        <aside class="cart-panel">
+          <div class="cart-header">
+            <div>
+              <h2>Current Order</h2>
+              <span id="item-count">0 items</span>
+            </div>
+            <button id="clear-cart" class="clear-button">Clear</button>
+          </div>
+
+          <div class="cart-items" id="cart-items">
+            <div class="empty-cart">
+              <div class="empty-icon">
+                <svg viewBox="0 0 24 24"><path d="M3 3h2l2.4 11.2a2 2 0 0 0 2 1.6h7.8a2 2 0 0 0 2-1.6L21 7H6" /><circle cx="10" cy="20" r="1" /><circle cx="18" cy="20" r="1" /></svg>
+              </div>
+              <strong>Your cart is empty</strong>
+              <span>Select a product to begin</span>
+            </div>
+          </div>
+
+          <div class="totals">
+            <div><span>Subtotal</span><strong id="subtotal">$0.00</strong></div>
+            <div><span>Tax <small>(8%)</small></span><strong id="tax">$0.00</strong></div>
+            <div class="total-row"><span>Total</span><strong id="total">$0.00</strong></div>
+          </div>
+
+          <button id="checkout-button" class="checkout-button" disabled>
+            <span>Checkout</span>
+            <strong id="checkout-total">$0.00</strong>
+          </button>
+        </aside>
+      </section>
+    </main>
+
+    <script src="script.js"></script>
+  </body>
+</html>
